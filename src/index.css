@@ -92,11 +92,103 @@ body {
   box-shadow:
     0 4px 14px -6px rgba(24, 32, 44, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: background-color 110ms ease, opacity 110ms ease;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, opacity 140ms ease;
 }
 
 .glass-button:active {
-  opacity: 0.78;
+  transform: scale(0.98);
+  opacity: 0.85;
+}
+
+@keyframes iosPageInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iosPageInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iosFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes iosSheetIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iosContentFade {
+  from {
+    opacity: 0.45;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ios-page-right {
+  animation: iosPageInRight 230ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ios-page-left {
+  animation: iosPageInLeft 230ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ios-backdrop {
+  animation: iosFadeIn 180ms ease-out both;
+}
+
+.ios-sheet {
+  animation: iosSheetIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ios-content-fade {
+  animation: iosContentFade 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ios-press {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease, background-color 140ms ease;
+}
+
+.ios-press:active {
+  transform: scale(0.97);
+  opacity: 0.88;
+}
+
+.ios-press-sm {
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), opacity 130ms ease, background-color 130ms ease;
+}
+
+.ios-press-sm:active {
+  transform: scale(0.92);
+  opacity: 0.85;
 }
 
 .glass-input {

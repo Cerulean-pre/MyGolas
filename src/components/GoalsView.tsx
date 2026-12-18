@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Check, ChevronDown, ChevronUp, Plus, Trash2, X } from "lucide-react";
+import { Check, ChevronDown, Plus, Trash2, X } from "lucide-react";
 import type { Goal } from "../types";
 import { formatDateGroupLabel, formatRupiah, getTodayDate } from "../utils/format";
+import BottomSheet from "./BottomSheet";
 
 interface GoalsViewProps {
   goals: Goal[];
@@ -92,7 +93,7 @@ export default function GoalsView({
         <button
           type="button"
           onClick={() => setShowCreate(true)}
-          className="glass-pill rounded-full px-4 py-2.5 flex items-center gap-1.5 text-[14px] font-semibold text-[#18202C] shrink-0"
+          className="ios-press glass-pill rounded-full px-4 py-2.5 flex items-center gap-1.5 text-[14px] font-semibold text-[#18202C] shrink-0"
         >
           <Plus className="w-4 h-4" strokeWidth={2.4} />
           <span>Goal Baru</span>
@@ -139,7 +140,7 @@ export default function GoalsView({
                     type="button"
                     onClick={() => onDeleteGoal(goal.id)}
                     aria-label="Hapus goal"
-                    className="w-9 h-9 rounded-full hover:bg-rose-50 flex items-center justify-center text-slate-400 hover:text-rose-600 shrink-0"
+                    className="ios-press-sm w-9 h-9 rounded-full hover:bg-rose-50 flex items-center justify-center text-slate-400 hover:text-rose-600 shrink-0"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -156,7 +157,7 @@ export default function GoalsView({
                   </div>
                   <div className="h-3.5 w-full rounded-full bg-slate-200/75 overflow-hidden p-0.5">
                     <div
-                      className="h-full rounded-full transition-[width] duration-150"
+                      className="h-full rounded-full transition-[width] duration-300 ease-out"
                       style={{ width: `${pct}%`, backgroundColor: goal.color }}
                     />
                   </div>
@@ -177,7 +178,7 @@ export default function GoalsView({
                       setAdjustAmount(0);
                       setAdjustNote("");
                     }}
-                    className="flex-1 py-3 rounded-2xl bg-emerald-50/90 border border-emerald-200/70 text-emerald-700 text-[14px] font-semibold"
+                    className="ios-press flex-1 py-3 rounded-2xl bg-emerald-50/90 border border-emerald-200/70 text-emerald-700 text-[14px] font-semibold"
                   >
                     + Setor
                   </button>
@@ -188,7 +189,7 @@ export default function GoalsView({
                       setAdjustAmount(0);
                       setAdjustNote("");
                     }}
-                    className="flex-1 py-3 rounded-2xl bg-white/85 border border-slate-200/80 text-slate-700 text-[14px] font-semibold"
+                    className="ios-press flex-1 py-3 rounded-2xl bg-white/85 border border-slate-200/80 text-slate-700 text-[14px] font-semibold"
                   >
                     - Tarik
                   </button>
@@ -197,7 +198,7 @@ export default function GoalsView({
                     <button
                       type="button"
                       onClick={() => onMarkCompleted(goal.id)}
-                      className="flex-1 py-3 rounded-2xl bg-[#18202C] text-white text-[14px] font-semibold flex items-center justify-center gap-1.5"
+                      className="ios-press flex-1 py-3 rounded-2xl bg-[#18202C] text-white text-[14px] font-semibold flex items-center justify-center gap-1.5"
                     >
                       <Check className="w-4 h-4" />
                       <span>Selesai</span>
@@ -215,11 +216,11 @@ export default function GoalsView({
                       className="w-full flex items-center justify-between text-[13px] font-medium text-slate-500 py-1.5"
                     >
                       <span>Riwayat setoran ({goal.contributions.length})</span>
-                      {isExpanded ? (
-                        <ChevronUp className="w-4 h-4" />
-                      ) : (
-                        <ChevronDown className="w-4 h-4" />
-                      )}
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          isExpanded ? "rotate-180" : "rotate-0"
+                        }`}
+                      />
                     </button>
                     {isExpanded && (
                       <div className="mt-2 space-y-2 max-h-44 overflow-y-auto">
@@ -282,7 +283,7 @@ export default function GoalsView({
                 type="button"
                 onClick={() => onDeleteGoal(goal.id)}
                 aria-label="Hapus goal selesai"
-                className="w-9 h-9 rounded-full hover:bg-rose-50 flex items-center justify-center text-slate-400 hover:text-rose-600 shrink-0"
+                className="ios-press-sm w-9 h-9 rounded-full hover:bg-rose-50 flex items-center justify-center text-slate-400 hover:text-rose-600 shrink-0"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -291,97 +292,89 @@ export default function GoalsView({
         </div>
       )}
 
-      {showCreate && (
-        <div className="fixed inset-0 z-50 bg-slate-900/25 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-          <form
-            onSubmit={handleCreateSubmit}
-            className="glass-card w-full max-w-md rounded-[30px] p-6 space-y-4 bg-white/92"
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="text-[20px] font-bold text-[#18202C]">Goal Tabungan Baru</h2>
-              <button
-                type="button"
-                onClick={() => setShowCreate(false)}
-                className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="space-y-3.5">
-              <div>
-                <label className="text-[14px] font-medium text-slate-600">Nama Goal</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Contoh: Beli SSD, Dana Darurat"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="glass-input mt-1.5 w-full rounded-2xl px-4 py-3.5 text-[16px]"
-                />
-              </div>
-
-              <div>
-                <label className="text-[14px] font-medium text-slate-600">Target Nominal (Rp)</label>
-                <input
-                  type="number"
-                  required
-                  min={1000}
-                  inputMode="numeric"
-                  placeholder="500000"
-                  value={targetStr}
-                  onChange={(e) => setTargetStr(e.target.value)}
-                  className="glass-input mt-1.5 w-full rounded-2xl px-4 py-3.5 text-[16px] tabular-nums"
-                />
-              </div>
-
-              <div>
-                <label className="text-[14px] font-medium text-slate-600">
-                  Target Tanggal (Opsional)
-                </label>
-                <input
-                  type="date"
-                  min={getTodayDate()}
-                  value={deadline}
-                  onChange={(e) => setDeadline(e.target.value)}
-                  className="glass-input mt-1.5 w-full rounded-2xl px-4 py-3.5 text-[16px]"
-                />
-              </div>
-
-              <div>
-                <label className="text-[14px] font-medium text-slate-600">Warna Aksen</label>
-                <div className="flex items-center gap-3 mt-2">
-                  {GOAL_COLORS.map((c) => (
-                    <button
-                      key={c}
-                      type="button"
-                      onClick={() => setColor(c)}
-                      className={`w-8 h-8 rounded-full border-2 ${
-                        color === c ? "border-[#18202C] scale-110" : "border-white"
-                      }`}
-                      style={{ backgroundColor: c }}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-
+      <BottomSheet open={showCreate} onClose={() => setShowCreate(false)}>
+        <form onSubmit={handleCreateSubmit} className="px-6 pb-6 pt-2 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-[20px] font-bold text-[#18202C]">Goal Tabungan Baru</h2>
             <button
-              type="submit"
-              className="w-full py-3.5 rounded-2xl bg-[#18202C] text-white text-[16px] font-semibold"
+              type="button"
+              onClick={() => setShowCreate(false)}
+              className="ios-press-sm w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500"
             >
-              Simpan Goal
+              <X className="w-5 h-5" />
             </button>
-          </form>
-        </div>
-      )}
+          </div>
 
-      {adjustGoal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/25 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-          <form
-            onSubmit={handleAdjustSubmit}
-            className="glass-card w-full max-w-md rounded-[30px] p-6 space-y-4 bg-white/92"
+          <div className="space-y-3.5">
+            <div>
+              <label className="text-[14px] font-medium text-slate-600">Nama Goal</label>
+              <input
+                type="text"
+                required
+                placeholder="Contoh: Beli SSD, Dana Darurat"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="glass-input mt-1.5 w-full rounded-2xl px-4 py-3.5 text-[16px]"
+              />
+            </div>
+
+            <div>
+              <label className="text-[14px] font-medium text-slate-600">Target Nominal (Rp)</label>
+              <input
+                type="number"
+                required
+                min={1000}
+                inputMode="numeric"
+                placeholder="500000"
+                value={targetStr}
+                onChange={(e) => setTargetStr(e.target.value)}
+                className="glass-input mt-1.5 w-full rounded-2xl px-4 py-3.5 text-[16px] tabular-nums"
+              />
+            </div>
+
+            <div>
+              <label className="text-[14px] font-medium text-slate-600">
+                Target Tanggal (Opsional)
+              </label>
+              <input
+                type="date"
+                min={getTodayDate()}
+                value={deadline}
+                onChange={(e) => setDeadline(e.target.value)}
+                className="glass-input mt-1.5 w-full rounded-2xl px-4 py-3.5 text-[16px]"
+              />
+            </div>
+
+            <div>
+              <label className="text-[14px] font-medium text-slate-600">Warna Aksen</label>
+              <div className="flex items-center gap-3 mt-2">
+                {GOAL_COLORS.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setColor(c)}
+                    className={`ios-press-sm w-8 h-8 rounded-full border-2 transition-transform duration-150 ${
+                      color === c ? "border-[#18202C] scale-110" : "border-white"
+                    }`}
+                    style={{ backgroundColor: c }}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="ios-press w-full py-3.5 rounded-2xl bg-[#18202C] text-white text-[16px] font-semibold"
           >
+            Simpan Goal
+          </button>
+        </form>
+      </BottomSheet>
+
+      <BottomSheet open={Boolean(adjustGoal)} onClose={() => setAdjustGoal(null)}>
+        {adjustGoal && (
+          <form onSubmit={handleAdjustSubmit} className="px-6 pb-6 pt-2 space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-[20px] font-bold text-[#18202C]">
@@ -392,7 +385,7 @@ export default function GoalsView({
               <button
                 type="button"
                 onClick={() => setAdjustGoal(null)}
-                className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500"
+                className="ios-press-sm w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -415,7 +408,7 @@ export default function GoalsView({
                     key={chip}
                     type="button"
                     onClick={() => setAdjustAmount((prev) => prev + chip)}
-                    className="px-3.5 py-2 rounded-full text-[13.5px] font-medium bg-slate-100 text-slate-700"
+                    className="ios-press-sm px-3.5 py-2 rounded-full text-[13.5px] font-medium bg-slate-100 text-slate-700"
                   >
                     +{chip / 1000}rb
                   </button>
@@ -423,7 +416,7 @@ export default function GoalsView({
                 <button
                   type="button"
                   onClick={() => setAdjustAmount(0)}
-                  className="px-3.5 py-2 rounded-full text-[13.5px] font-medium bg-rose-50 text-rose-600"
+                  className="ios-press-sm px-3.5 py-2 rounded-full text-[13.5px] font-medium bg-rose-50 text-rose-600"
                 >
                   Reset
                 </button>
@@ -440,13 +433,13 @@ export default function GoalsView({
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-2xl bg-[#18202C] text-white text-[16px] font-semibold"
+              className="ios-press w-full py-3.5 rounded-2xl bg-[#18202C] text-white text-[16px] font-semibold"
             >
               Simpan
             </button>
           </form>
-        </div>
-      )}
+        )}
+      </BottomSheet>
     </div>
   );
 }

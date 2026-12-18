@@ -77,7 +77,7 @@ export default function TransactionsView({
             type="button"
             onClick={() => onChangeMonth(-1)}
             aria-label="Bulan sebelumnya"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-slate-600 hover:bg-white/80"
+            className="ios-press-sm w-8 h-8 rounded-full flex items-center justify-center text-slate-600 hover:bg-white/80"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -88,14 +88,24 @@ export default function TransactionsView({
             type="button"
             onClick={() => onChangeMonth(1)}
             aria-label="Bulan berikutnya"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-slate-600 hover:bg-white/80"
+            className="ios-press-sm w-8 h-8 rounded-full flex items-center justify-center text-slate-600 hover:bg-white/80"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </header>
 
-      <div className="glass-card-soft rounded-full p-1.5 flex items-center gap-1">
+      <div className="glass-card-soft relative rounded-full p-1.5 flex items-center">
+        <div
+          aria-hidden="true"
+          className="absolute top-1.5 bottom-1.5 left-1.5 rounded-full bg-white shadow-sm transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
+          style={{
+            width: "calc((100% - 12px) / 3)",
+            transform: `translate3d(${
+              (typeFilter === "all" ? 0 : typeFilter === "expense" ? 1 : 2) * 100
+            }%, 0, 0)`,
+          }}
+        />
         {(
           [
             { id: "all", label: "Semua" },
@@ -110,9 +120,9 @@ export default function TransactionsView({
               setTypeFilter(item.id);
               setCategoryFilter("all");
             }}
-            className={`flex-1 py-2.5 rounded-full text-[14px] font-semibold transition-colors duration-100 ${
+            className={`relative z-10 flex-1 py-2.5 rounded-full text-[14px] font-semibold transition-colors duration-200 ${
               typeFilter === item.id
-                ? "bg-white text-[#18202C] shadow-sm"
+                ? "text-[#18202C]"
                 : "text-slate-500 hover:text-slate-800"
             }`}
           >
@@ -121,11 +131,14 @@ export default function TransactionsView({
         ))}
       </div>
 
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+      <div
+        data-no-swipe="true"
+        className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"
+      >
         <button
           type="button"
           onClick={() => setCategoryFilter("all")}
-          className={`shrink-0 px-4 py-2 rounded-full text-[13.5px] font-medium border ${
+          className={`ios-press-sm shrink-0 px-4 py-2 rounded-full text-[13.5px] font-medium border transition-colors duration-150 ${
             categoryFilter === "all"
               ? "bg-[#18202C] text-white border-[#18202C]"
               : "glass-card-soft text-slate-600"
@@ -138,7 +151,7 @@ export default function TransactionsView({
             key={cat.id}
             type="button"
             onClick={() => setCategoryFilter(cat.id)}
-            className={`shrink-0 px-4 py-2 rounded-full text-[13.5px] font-medium border flex items-center gap-2 ${
+            className={`ios-press-sm shrink-0 px-4 py-2 rounded-full text-[13.5px] font-medium border flex items-center gap-2 transition-colors duration-150 ${
               categoryFilter === cat.id
                 ? "bg-[#18202C] text-white border-[#18202C]"
                 : "glass-card-soft text-slate-600"
@@ -153,6 +166,10 @@ export default function TransactionsView({
         ))}
       </div>
 
+      <div
+        key={`${selectedMonth}-${typeFilter}-${categoryFilter}`}
+        className="ios-content-fade"
+      >
       {grouped.length === 0 ? (
         <div className="glass-card rounded-[28px] p-9 text-center">
           <p className="text-[16px] font-semibold text-slate-600">Belum ada transaksi</p>
@@ -214,7 +231,7 @@ export default function TransactionsView({
                           type="button"
                           onClick={() => onEditTransaction(tx)}
                           aria-label="Edit transaksi"
-                          className="w-9 h-9 rounded-full hover:bg-white/80 flex items-center justify-center text-slate-400 hover:text-slate-700"
+                          className="ios-press-sm w-9 h-9 rounded-full hover:bg-white/80 flex items-center justify-center text-slate-400 hover:text-slate-700"
                         >
                           <Pencil className="w-4 h-4" />
                         </button>
@@ -222,7 +239,7 @@ export default function TransactionsView({
                           type="button"
                           onClick={() => onDeleteTransaction(tx.id)}
                           aria-label="Hapus transaksi"
-                          className="w-9 h-9 rounded-full hover:bg-rose-50 flex items-center justify-center text-slate-400 hover:text-rose-600"
+                          className="ios-press-sm w-9 h-9 rounded-full hover:bg-rose-50 flex items-center justify-center text-slate-400 hover:text-rose-600"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -235,6 +252,7 @@ export default function TransactionsView({
           ))}
         </div>
       )}
+      </div>
     </div>
   );
 }

@@ -59,7 +59,7 @@ export default function HomeView({
             type="button"
             onClick={() => onChangeMonth(-1)}
             aria-label="Bulan sebelumnya"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-slate-600 hover:bg-white/80"
+            className="ios-press-sm w-8 h-8 rounded-full flex items-center justify-center text-slate-600 hover:bg-white/80"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -70,14 +70,15 @@ export default function HomeView({
             type="button"
             onClick={() => onChangeMonth(1)}
             aria-label="Bulan berikutnya"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-slate-600 hover:bg-white/80"
+            className="ios-press-sm w-8 h-8 rounded-full flex items-center justify-center text-slate-600 hover:bg-white/80"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </header>
 
-      <section className="glass-card rounded-[26px] p-5 space-y-4">
+      <div key={selectedMonth} className="ios-content-fade space-y-3.5">
+        <section className="glass-card rounded-[26px] p-5 space-y-4">
         <div>
           <p className="text-[14px] font-medium text-slate-500">Selisih Bulan Ini</p>
           <p className="mt-1 text-[34px] leading-tight font-bold tracking-[-0.03em] tabular-nums text-[#18202C]">
@@ -130,7 +131,7 @@ export default function HomeView({
 
         <div className="h-4 w-full rounded-full bg-slate-200/70 overflow-hidden p-0.5">
           <div
-            className={`h-full rounded-full transition-[width] duration-150 ${barColorClass}`}
+            className={`h-full rounded-full transition-[width,background-color] duration-300 ease-out ${barColorClass}`}
             style={{ width: `${barWidth}%` }}
           />
         </div>
@@ -178,6 +179,7 @@ export default function HomeView({
         </div>
         <ChevronRight className="w-5 h-5 text-slate-400 shrink-0" />
       </button>
+      </div>
     </div>
   );
 }

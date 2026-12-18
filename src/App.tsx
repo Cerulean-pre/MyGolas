@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { User } from "firebase/auth";
 import BottomNav from "./components/BottomNav";
 import GoalsView from "./components/GoalsView";
@@ -35,10 +35,13 @@ import {
   shiftMonth,
 } from "./utils/format";
 
+const TAB_ORDER: TabKey[] = ["home", "transaksi", "goals", "atur"];
+
 export default function App() {
   const [data, setData] = useState<AppData>(() => createSeedData());
   const [loaded, setLoaded] = useState(false);
   const [activeTab, setActiveTab] = useState<TabKey>("home");
+  const [tabDirection, setTabDirection] = useState<1 | -1>(1);
   const [selectedMonth, setSelectedMonth] = useState<string>(() => getCurrentMonth());
   const [summary, setSummary] = useState<MonthlyBudgetSummary>(() =>
     computeMonthlySummary([], getCurrentMonth())
@@ -49,6 +52,78 @@ export default function App() {
 
   const [user, setUser] = useState<User | null>(null);
   const [syncStatus, setSyncStatus] = useState("Belum login");
+
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const touchStartRef = useRef<{ x: number; y: number; locked: "h" | "v" | null } | null>(null);
+
+  const switchTab = useCallback(
+    (nextTab: TabKey) => {
+      if (nextTab === activeTab) return;
+      const prevIdx = TAB_ORDER.indexOf(activeTab);
+      const nextIdx = TAB_ORDER.indexOf(nextTab);
+      setTabDirection(nextIdx >= prevIdx ? 1 : -1);
+      setActiveTab(nextTab);
+    },
+    [activeTab]
+  );
+
+  function handleTouchStart(e: React.TouchEvent) {
+    if (quickAddOpen || e.touches.length !== 1) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("[data-no-swipe='true'], .no-scrollbar, input, textarea, select")) {
+      touchStartRef.current = null;
+      return;
+    }
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+      locked: null,
+    };
+  }
+
+  function handleTouchMove(e: React.TouchEvent) {
+    const start = touchStartRef.current;
+    if (!start || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - start.x;
+    const dy = e.touches[0].clientY - start.y;
+
+    if (!start.locked) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      if (Math.abs(dx) > Math.abs(dy) * 1.25) {
+        start.locked = "h";
+        setIsDragging(true);
+      } else {
+        start.locked = "v";
+        return;
+      }
+    }
+
+    if (start.locked !== "h") return;
+    const currentIdx = TAB_ORDER.indexOf(activeTab);
+    const atStartEdge = currentIdx === 0 && dx > 0;
+    const atEndEdge = currentIdx === TAB_ORDER.length - 1 && dx < 0;
+    const factor = atStartEdge || atEndEdge ? 0.06 : 0.18;
+    const clamped = Math.max(-28, Math.min(28, dx * factor));
+    setDragOffset(clamped);
+  }
+
+  function handleTouchEnd(e: React.TouchEvent) {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    setIsDragging(false);
+    setDragOffset(0);
+
+    if (!start || start.locked !== "h" || e.changedTouches.length === 0) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const currentIdx = TAB_ORDER.indexOf(activeTab);
+
+    if (dx < -50 && currentIdx < TAB_ORDER.length - 1) {
+      switchTab(TAB_ORDER[currentIdx + 1]);
+    } else if (dx > 50 && currentIdx > 0) {
+      switchTab(TAB_ORDER[currentIdx - 1]);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -270,61 +345,81 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen safe-top pb-36 px-4">
+    <div
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      className="min-h-screen safe-top pb-36 px-4"
+    >
       <main className="mx-auto max-w-md pt-2">
-        {activeTab === "home" && (
-          <HomeView
-            selectedMonth={selectedMonth}
-            onChangeMonth={(delta) => setSelectedMonth((m) => shiftMonth(m, delta))}
-            summary={summary}
-            onOpenHistory={() => setActiveTab("transaksi")}
-          />
-        )}
+        <div
+          style={{
+            transform: dragOffset ? `translate3d(${dragOffset}px, 0, 0)` : undefined,
+            transition: isDragging
+              ? "none"
+              : "transform 180ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+        >
+          <div
+            key={activeTab}
+            className={tabDirection >= 0 ? "ios-page-right" : "ios-page-left"}
+          >
+            {activeTab === "home" && (
+              <HomeView
+                selectedMonth={selectedMonth}
+                onChangeMonth={(delta) => setSelectedMonth((m) => shiftMonth(m, delta))}
+                summary={summary}
+                onOpenHistory={() => switchTab("transaksi")}
+              />
+            )}
 
-        {activeTab === "transaksi" && (
-          <TransactionsView
-            selectedMonth={selectedMonth}
-            onChangeMonth={(delta) => setSelectedMonth((m) => shiftMonth(m, delta))}
-            transactions={data.transactions}
-            categories={data.categories}
-            onEditTransaction={(tx) => {
-              setEditingTx(tx);
-              setQuickAddOpen(true);
-            }}
-            onDeleteTransaction={handleDeleteTransaction}
-          />
-        )}
+            {activeTab === "transaksi" && (
+              <TransactionsView
+                selectedMonth={selectedMonth}
+                onChangeMonth={(delta) => setSelectedMonth((m) => shiftMonth(m, delta))}
+                transactions={data.transactions}
+                categories={data.categories}
+                onEditTransaction={(tx) => {
+                  setEditingTx(tx);
+                  setQuickAddOpen(true);
+                }}
+                onDeleteTransaction={handleDeleteTransaction}
+              />
+            )}
 
-        {activeTab === "goals" && (
-          <GoalsView
-            goals={data.goals}
-            onCreateGoal={handleCreateGoal}
-            onAdjustGoal={handleAdjustGoal}
-            onMarkCompleted={handleMarkGoalCompleted}
-            onDeleteGoal={handleDeleteGoal}
-          />
-        )}
+            {activeTab === "goals" && (
+              <GoalsView
+                goals={data.goals}
+                onCreateGoal={handleCreateGoal}
+                onAdjustGoal={handleAdjustGoal}
+                onMarkCompleted={handleMarkGoalCompleted}
+                onDeleteGoal={handleDeleteGoal}
+              />
+            )}
 
-        {activeTab === "atur" && (
-          <SettingsView
-            data={data}
-            user={user}
-            syncStatus={syncStatus}
-            onSyncNow={handleSyncNow}
-            onAddCategory={handleAddCategory}
-            onDeleteCategory={handleDeleteCategory}
-            onImportData={(incoming) => persistData(() => incoming)}
-          />
-        )}
+            {activeTab === "atur" && (
+              <SettingsView
+                data={data}
+                user={user}
+                syncStatus={syncStatus}
+                onSyncNow={handleSyncNow}
+                onAddCategory={handleAddCategory}
+                onDeleteCategory={handleDeleteCategory}
+                onImportData={(incoming) => persistData(() => incoming)}
+              />
+            )}
+          </div>
+        </div>
       </main>
 
       <BottomNav
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={switchTab}
         onOpenQuickAdd={() => {
           setEditingTx(null);
           setQuickAddOpen(true);
         }}
+        quickAddOpen={quickAddOpen}
       />
 
       <QuickAddModal

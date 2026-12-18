@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { AppData, Category, TransactionType } from "../types";
 import { isFirebaseConfigured, signInUser, signOutUser } from "../services/firebase";
+import BottomSheet from "./BottomSheet";
 
 interface SettingsViewProps {
   data: AppData;
@@ -164,7 +165,7 @@ export default function SettingsView({
                 <button
                   type="button"
                   onClick={() => void onSyncNow()}
-                  className="flex-1 py-3.5 rounded-2xl bg-[#18202C] text-white text-[15px] font-semibold flex items-center justify-center gap-2"
+                  className="ios-press flex-1 py-3.5 rounded-2xl bg-[#18202C] text-white text-[15px] font-semibold flex items-center justify-center gap-2"
                 >
                   <RefreshCw className="w-4 h-4" />
                   <span>Sync Sekarang</span>
@@ -172,7 +173,7 @@ export default function SettingsView({
                 <button
                   type="button"
                   onClick={() => void signOutUser()}
-                  className="px-5 py-3.5 rounded-2xl bg-white/85 border border-slate-200/80 text-[15px] font-semibold text-slate-700"
+                  className="ios-press px-5 py-3.5 rounded-2xl bg-white/85 border border-slate-200/80 text-[15px] font-semibold text-slate-700"
                 >
                   Keluar
                 </button>
@@ -200,7 +201,7 @@ export default function SettingsView({
               <button
                 type="submit"
                 disabled={authBusy}
-                className="w-full py-3.5 rounded-2xl bg-[#18202C] text-white text-[15px] font-semibold disabled:opacity-60"
+                className="ios-press w-full py-3.5 rounded-2xl bg-[#18202C] text-white text-[15px] font-semibold disabled:opacity-60"
               >
                 {authBusy ? "Masuk..." : "Masuk & Aktifkan Sync"}
               </button>
@@ -211,12 +212,20 @@ export default function SettingsView({
       <section className="glass-card rounded-[28px] p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-[17px] font-semibold text-[#18202C]">Kategori</h2>
-          <div className="glass-card-soft rounded-full p-1 flex items-center gap-0.5">
+          <div className="glass-card-soft relative rounded-full p-1 flex items-center">
+            <div
+              aria-hidden="true"
+              className="absolute top-1 bottom-1 left-1 rounded-full bg-white shadow-xs transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
+              style={{
+                width: "calc((100% - 8px) / 2)",
+                transform: `translate3d(${catType === "expense" ? 0 : 100}%, 0, 0)`,
+              }}
+            />
             <button
               type="button"
               onClick={() => setCatType("expense")}
-              className={`px-3.5 py-1.5 rounded-full text-[13px] font-semibold ${
-                catType === "expense" ? "bg-white text-slate-800 shadow-xs" : "text-slate-500"
+              className={`relative z-10 px-3.5 py-1.5 rounded-full text-[13px] font-semibold transition-colors duration-200 ${
+                catType === "expense" ? "text-slate-800" : "text-slate-500"
               }`}
             >
               Keluar
@@ -224,8 +233,8 @@ export default function SettingsView({
             <button
               type="button"
               onClick={() => setCatType("income")}
-              className={`px-3.5 py-1.5 rounded-full text-[13px] font-semibold ${
-                catType === "income" ? "bg-white text-slate-800 shadow-xs" : "text-slate-500"
+              className={`relative z-10 px-3.5 py-1.5 rounded-full text-[13px] font-semibold transition-colors duration-200 ${
+                catType === "income" ? "text-slate-800" : "text-slate-500"
               }`}
             >
               Masuk
@@ -245,7 +254,7 @@ export default function SettingsView({
             <button
               type="submit"
               aria-label="Tambah kategori"
-              className="px-4 py-3 rounded-2xl bg-[#18202C] text-white text-[15px] font-semibold flex items-center gap-1.5 shrink-0"
+              className="ios-press px-4 py-3 rounded-2xl bg-[#18202C] text-white text-[15px] font-semibold flex items-center gap-1.5 shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>Tambah</span>
@@ -257,8 +266,8 @@ export default function SettingsView({
                 key={c}
                 type="button"
                 onClick={() => setCatColor(c)}
-                className={`w-7 h-7 rounded-full border-2 ${
-                  catColor === c ? "border-[#18202C]" : "border-white"
+                className={`ios-press-sm w-7 h-7 rounded-full border-2 transition-transform duration-150 ${
+                  catColor === c ? "border-[#18202C] scale-110" : "border-white"
                 }`}
                 style={{ backgroundColor: c }}
               />
@@ -282,7 +291,7 @@ export default function SettingsView({
                   type="button"
                   onClick={() => onDeleteCategory(cat.id)}
                   aria-label={`Hapus ${cat.name}`}
-                  className="text-slate-400 hover:text-rose-600 p-0.5"
+                  className="ios-press-sm text-slate-400 hover:text-rose-600 p-0.5"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -304,7 +313,7 @@ export default function SettingsView({
           <button
             type="button"
             onClick={handleExportJson}
-            className="flex-1 py-3.5 rounded-2xl bg-white/85 border border-slate-200/80 text-[15px] font-semibold text-slate-700 flex items-center justify-center gap-2"
+            className="ios-press flex-1 py-3.5 rounded-2xl bg-white/85 border border-slate-200/80 text-[15px] font-semibold text-slate-700 flex items-center justify-center gap-2"
           >
             <Download className="w-4 h-4" />
             <span>Export JSON</span>
@@ -313,7 +322,7 @@ export default function SettingsView({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex-1 py-3.5 rounded-2xl bg-white/85 border border-slate-200/80 text-[15px] font-semibold text-slate-700 flex items-center justify-center gap-2"
+            className="ios-press flex-1 py-3.5 rounded-2xl bg-white/85 border border-slate-200/80 text-[15px] font-semibold text-slate-700 flex items-center justify-center gap-2"
           >
             <Upload className="w-4 h-4" />
             <span>Import JSON</span>
@@ -347,44 +356,42 @@ export default function SettingsView({
         <ChevronRight className="w-5 h-5 text-slate-400 shrink-0" />
       </button>
 
-      {showInfo && (
-        <div className="fixed inset-0 z-50 bg-slate-900/25 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-          <div className="glass-card w-full max-w-md rounded-[30px] p-6 space-y-4 bg-white/94">
-            <div className="flex items-center justify-between">
-              <h2 className="text-[20px] font-bold text-[#18202C]">Info Fitur</h2>
-              <button
-                type="button"
-                onClick={() => setShowInfo(false)}
-                aria-label="Tutup"
-                className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+      <BottomSheet open={showInfo} onClose={() => setShowInfo(false)}>
+        <div className="px-6 pb-6 pt-2 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-[20px] font-bold text-[#18202C]">Info Fitur</h2>
+            <button
+              type="button"
+              onClick={() => setShowInfo(false)}
+              aria-label="Tutup"
+              className="ios-press-sm w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
 
-            <div className="space-y-3 text-[14px] leading-relaxed text-slate-600">
-              <div className="rounded-2xl bg-white/75 border border-slate-200/70 p-3.5">
-                <p className="font-semibold text-[#18202C]">Budget Bulanan</p>
-                <p className="mt-0.5">
-                  Bulan ke-1 hitung pengeluaran murni. Bulan ke-2 bandingkan bulan ke-1, bulan ke-3 rata-rata 2 bulan, bulan ke-4 dst rata-rata 3 bulan terakhir.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-white/75 border border-slate-200/70 p-3.5">
-                <p className="font-semibold text-[#18202C]">Goals</p>
-                <p className="mt-0.5">
-                  Tombol Selesai muncul saat tabungan mencapai target, dan baru terceklist ketika dipencet.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-white/75 border border-slate-200/70 p-3.5">
-                <p className="font-semibold text-[#18202C]">Sync & Backup</p>
-                <p className="mt-0.5">
-                  Data tersimpan lokal di HP, otomatis sinkron ke Firebase saat login, dan bisa diekspor ke JSON.
-                </p>
-              </div>
+          <div className="space-y-3 text-[14px] leading-relaxed text-slate-600">
+            <div className="rounded-2xl bg-white/75 border border-slate-200/70 p-3.5">
+              <p className="font-semibold text-[#18202C]">Budget Bulanan</p>
+              <p className="mt-0.5">
+                Bulan ke-1 hitung pengeluaran murni. Bulan ke-2 bandingkan bulan ke-1, bulan ke-3 rata-rata 2 bulan, bulan ke-4 dst rata-rata 3 bulan terakhir.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-white/75 border border-slate-200/70 p-3.5">
+              <p className="font-semibold text-[#18202C]">Goals</p>
+              <p className="mt-0.5">
+                Tombol Selesai muncul saat tabungan mencapai target, dan baru terceklist ketika dipencet.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-white/75 border border-slate-200/70 p-3.5">
+              <p className="font-semibold text-[#18202C]">Sync & Backup</p>
+              <p className="mt-0.5">
+                Data tersimpan lokal di HP, otomatis sinkron ke Firebase saat login, dan bisa diekspor ke JSON.
+              </p>
             </div>
           </div>
         </div>
-      )}
+      </BottomSheet>
     </div>
   );
 }
