@@ -370,20 +370,20 @@ export default function SettingsView({
             </button>
           </div>
 
-          <div className="space-y-3 text-[14px] leading-relaxed text-slate-600">
-            <div className="rounded-2xl bg-white/75 border border-slate-200/70 p-3.5">
+          <div className="rounded-[22px] bg-slate-50/90 border border-slate-200/60 divide-y divide-slate-200/70 text-[14px] leading-relaxed text-slate-600">
+            <div className="p-4">
               <p className="font-semibold text-[#18202C]">Budget Bulanan</p>
               <p className="mt-0.5">
                 Bulan ke-1 hitung pengeluaran murni. Bulan ke-2 bandingkan bulan ke-1, bulan ke-3 rata-rata 2 bulan, bulan ke-4 dst rata-rata 3 bulan terakhir.
               </p>
             </div>
-            <div className="rounded-2xl bg-white/75 border border-slate-200/70 p-3.5">
+            <div className="p-4">
               <p className="font-semibold text-[#18202C]">Goals</p>
               <p className="mt-0.5">
                 Tombol Selesai muncul saat tabungan mencapai target, dan baru terceklist ketika dipencet.
               </p>
             </div>
-            <div className="rounded-2xl bg-white/75 border border-slate-200/70 p-3.5">
+            <div className="p-4">
               <p className="font-semibold text-[#18202C]">Sync & Backup</p>
               <p className="mt-0.5">
                 Data tersimpan lokal di HP, otomatis sinkron ke Firebase saat login, dan bisa diekspor ke JSON.

@@ -23,8 +23,8 @@ Updated: 2026-12-19
 - Tested via ADB on connected POCO F5 (23049PCD8G, Android 15, 1080x2400):
   - Android 15 edge-to-edge WindowInsetsCompat padding & light system bars
   - Native iOS HIG proportions + clean concise copy + Info Fitur sheet in Atur
-  - Smooth damped iOS animations & touch gestures: horizontal swipe between tabs, sliding glass capsule in BottomNav + segmented controls, tactile press states, and BottomSheet with swipe-down to dismiss
-  - Verified swipe Home -> Transaksi -> Goals, Catat Cepat BottomSheet open, and swipe-down dismiss via ADB screenshots with zero errors in logcat
+  - Smooth damped iOS animations & touch gestures (horizontal swipe tabs, sliding pills, BottomSheet swipe-down)
+  - Fixed BottomSheet portal rendering, opaque .glass-sheet (96%) surface, body scroll lock, and grouped iOS Info Fitur list; verified open + swipe-down close on phone with zero logcat errors
 
 [Status]
 - [x] Phase 0: Buat folder & cek environment
@@ -32,4 +32,4 @@ Updated: 2026-12-19
 - [x] Phase 2: Install Rust minimal + setup Tauri 2 Android + Git remote
 - [x] Phase 3: Bangun Rust core (6 unit tests lulus) & UI Apple Liquid Glass + Firebase sync ready
 - [x] Phase 4: Pasang .env Firebase config & hardcode-safe RTDB array normalization
-- [x] Phase 5: Build & sign APK ARM64 lokal + real-device polish, iOS animations & swipe gestures verified
+- [x] Phase 5: Build & sign APK ARM64 lokal + real-device polish, animations & BottomSheet fix verified
