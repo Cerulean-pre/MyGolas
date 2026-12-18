@@ -1,0 +1,30 @@
+Project: MyGolas (Personal Finance & Savings Goals APK)
+Location: C:\MyGolas
+GitHub: https://github.com/Cerulean-pre/MyGolas.git
+Updated: 2026-12-19
+
+[Stack & Environment]
+- Rust: rustc 1.100.1, cargo 1.100.1 (installed via --profile minimal)
+- Tauri 2 Mobile (Android) + React 19 + TypeScript + Vite 6 + Tailwind CSS v4
+- Firebase: Auth + Realtime Database (mygolas-cer-default-rtdb.asia-southeast1.firebasedatabase.app)
+- Node.js: v23.8.0, npm: 10.9.2
+- Android SDK: C:\Users\USER\AppData\Local\Android\Sdk (NDK 28.2.13676358)
+
+[Disk-Saving Cargo Config]
+- [profile.dev]: debug = 0, incremental = false
+- [profile.release]: opt-level = "s", lto = "thin", codegen-units = 1, strip = "symbols", panic = "abort"
+- Target installed: aarch64-linux-android (ARM64 only)
+- Zero-bloat Rust core (std + serde + serde_json + tauri only)
+
+[Build Output]
+- Signed Release APK: C:\MyGolas\MyGolas-arm64.apk (5,986,556 bytes / ~5.71 MB)
+- Verified with apksigner (V3.0 Signer: CN=MyGolas, OU=Personal, O=Cerulean, L=Medan, ST=SumateraUtara, C=ID)
+- Keystore: C:\MyGolas\mygolas-release.keystore (gitignored, simpan aman untuk update versi berikutnya)
+
+[Status]
+- [x] Phase 0: Buat folder & cek environment
+- [x] Phase 1: Finalisasi rancangan & arah desain Apple iOS Liquid Glass
+- [x] Phase 2: Install Rust minimal + setup Tauri 2 Android + Git remote
+- [x] Phase 3: Bangun Rust core (6 unit tests lulus) & UI Apple Liquid Glass + Firebase sync ready
+- [x] Phase 4: Pasang .env Firebase config & hardcode-safe RTDB array normalization
+- [x] Phase 5: Build & sign APK ARM64 lokal (MyGolas-arm64.apk, ~5.71 MB)
