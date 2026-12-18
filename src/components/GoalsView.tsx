@@ -100,11 +100,8 @@ export default function GoalsView({
       </header>
 
       {activeGoals.length === 0 && completedGoals.length === 0 ? (
-        <div className="glass-card rounded-[28px] p-9 text-center space-y-2">
-          <p className="text-[17px] font-semibold text-slate-700">Belum ada goal tabungan</p>
-          <p className="text-[14px] text-slate-500 leading-relaxed">
-            Bikin target baru lewat tombol Goal Baru di kanan atas.
-          </p>
+        <div className="glass-card rounded-[28px] p-9 text-center">
+          <p className="text-[16px] font-semibold text-slate-600">Belum ada goal tabungan</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -163,10 +160,12 @@ export default function GoalsView({
                       style={{ width: `${pct}%`, backgroundColor: goal.color }}
                     />
                   </div>
-                  <p className="text-[13.5px] text-slate-500">
-                    {targetReached
-                      ? "Target sudah terpenuhi. Tekan Selesai untuk menandai tercapai."
-                      : `Kurang ${formatRupiah(remaining)} lagi`}
+                  <p
+                    className={`text-[13.5px] ${
+                      targetReached ? "text-emerald-600 font-medium" : "text-slate-500"
+                    }`}
+                  >
+                    {targetReached ? "Target terpenuhi" : `Kurang ${formatRupiah(remaining)}`}
                   </p>
                 </div>
 

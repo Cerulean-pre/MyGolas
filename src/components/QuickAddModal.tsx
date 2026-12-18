@@ -85,7 +85,7 @@ export default function QuickAddModal({
     <div className="fixed inset-0 z-50 bg-slate-900/25 backdrop-blur-sm flex items-end sm:items-center justify-center p-3.5">
       <form
         onSubmit={handleSubmit}
-        className="glass-card w-full max-w-md max-h-[88vh] overflow-y-auto rounded-[32px] p-6 space-y-5 bg-white/94"
+        className="glass-card w-full max-w-md max-h-[88vh] overflow-y-auto rounded-[30px] p-5 space-y-3.5 bg-white/94"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-[20px] font-bold text-[#18202C]">
@@ -126,10 +126,10 @@ export default function QuickAddModal({
           </button>
         </div>
 
-        <div className="space-y-2.5">
-          <div className="rounded-2xl bg-slate-50/95 border border-slate-200/75 px-4 py-4">
+        <div className="space-y-2">
+          <div className="rounded-2xl bg-slate-50/95 border border-slate-200/75 px-4 py-3">
             <p className="text-[13px] text-slate-400">Nominal</p>
-            <div className="flex items-baseline gap-2 mt-1">
+            <div className="flex items-baseline gap-2 mt-0.5">
               <span className="text-[17px] font-semibold text-slate-400">Rp</span>
               <input
                 type="number"
@@ -139,7 +139,7 @@ export default function QuickAddModal({
                 placeholder="0"
                 value={amount || ""}
                 onChange={(e) => setAmount(Number(e.target.value) || 0)}
-                className="w-full bg-transparent text-[32px] font-bold tabular-nums text-[#18202C] focus:outline-none"
+                className="w-full bg-transparent text-[30px] font-bold tabular-nums text-[#18202C] focus:outline-none"
               />
             </div>
             {amount > 0 && (
@@ -197,19 +197,19 @@ export default function QuickAddModal({
           </div>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           <input
             type="text"
             placeholder="Catatan (opsional)"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            className="glass-input w-full rounded-2xl px-4 py-3.5 text-[15px]"
+            className="glass-input w-full rounded-2xl px-4 py-3 text-[15px]"
           />
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="glass-input w-full rounded-2xl px-4 py-3.5 text-[15px]"
+            className="glass-input w-full rounded-2xl px-4 py-3 text-[15px]"
           />
         </div>
 
@@ -222,14 +222,14 @@ export default function QuickAddModal({
                 onClose();
               }}
               aria-label="Hapus transaksi"
-              className="p-4 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200/70"
+              className="p-3.5 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200/70"
             >
               <Trash2 className="w-5 h-5" />
             </button>
           )}
           <button
             type="submit"
-            className="flex-1 py-4 rounded-2xl bg-[#18202C] text-white text-[16px] font-semibold"
+            className="flex-1 py-3.5 rounded-2xl bg-[#18202C] text-white text-[16px] font-semibold"
           >
             {editing ? "Simpan Perubahan" : "Simpan Catatan"}
           </button>

@@ -1,6 +1,17 @@
 import { useRef, useState } from "react";
 import type { User } from "firebase/auth";
-import { Cloud, CloudOff, Download, Plus, RefreshCw, Trash2, Upload } from "lucide-react";
+import {
+  ChevronRight,
+  Cloud,
+  CloudOff,
+  Download,
+  Info,
+  Plus,
+  RefreshCw,
+  Trash2,
+  Upload,
+  X,
+} from "lucide-react";
 import type { AppData, Category, TransactionType } from "../types";
 import { isFirebaseConfigured, signInUser, signOutUser } from "../services/firebase";
 
@@ -42,6 +53,7 @@ export default function SettingsView({
   const [authBusy, setAuthBusy] = useState(false);
 
   const [backupMsg, setBackupMsg] = useState("");
+  const [showInfo, setShowInfo] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const firebaseReady = isFirebaseConfigured();
@@ -284,7 +296,7 @@ export default function SettingsView({
         <div>
           <h2 className="text-[17px] font-semibold text-[#18202C]">Backup Lokal (JSON)</h2>
           <p className="text-[13.5px] text-slate-500 mt-0.5">
-            Ekspor atau pulihkan data transaksi & goals kapan saja.
+            Ekspor atau pulihkan data transaksi & goals.
           </p>
         </div>
 
@@ -317,6 +329,62 @@ export default function SettingsView({
 
         {backupMsg && <p className="text-[13px] text-slate-600">{backupMsg}</p>}
       </section>
+
+      <button
+        type="button"
+        onClick={() => setShowInfo(true)}
+        className="glass-button w-full rounded-[26px] px-5 py-4 flex items-center justify-between text-left"
+      >
+        <div className="flex items-center gap-3.5">
+          <span className="w-11 h-11 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
+            <Info className="w-5 h-5 text-[#7C6EE6]" />
+          </span>
+          <div>
+            <p className="text-[16px] font-semibold text-[#18202C]">Info Fitur</p>
+            <p className="text-[13.5px] text-slate-500">Cara kerja budget & goals</p>
+          </div>
+        </div>
+        <ChevronRight className="w-5 h-5 text-slate-400 shrink-0" />
+      </button>
+
+      {showInfo && (
+        <div className="fixed inset-0 z-50 bg-slate-900/25 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+          <div className="glass-card w-full max-w-md rounded-[30px] p-6 space-y-4 bg-white/94">
+            <div className="flex items-center justify-between">
+              <h2 className="text-[20px] font-bold text-[#18202C]">Info Fitur</h2>
+              <button
+                type="button"
+                onClick={() => setShowInfo(false)}
+                aria-label="Tutup"
+                className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-3 text-[14px] leading-relaxed text-slate-600">
+              <div className="rounded-2xl bg-white/75 border border-slate-200/70 p-3.5">
+                <p className="font-semibold text-[#18202C]">Budget Bulanan</p>
+                <p className="mt-0.5">
+                  Bulan ke-1 hitung pengeluaran murni. Bulan ke-2 bandingkan bulan ke-1, bulan ke-3 rata-rata 2 bulan, bulan ke-4 dst rata-rata 3 bulan terakhir.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white/75 border border-slate-200/70 p-3.5">
+                <p className="font-semibold text-[#18202C]">Goals</p>
+                <p className="mt-0.5">
+                  Tombol Selesai muncul saat tabungan mencapai target, dan baru terceklist ketika dipencet.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white/75 border border-slate-200/70 p-3.5">
+                <p className="font-semibold text-[#18202C]">Sync & Backup</p>
+                <p className="mt-0.5">
+                  Data tersimpan lokal di HP, otomatis sinkron ke Firebase saat login, dan bisa diekspor ke JSON.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

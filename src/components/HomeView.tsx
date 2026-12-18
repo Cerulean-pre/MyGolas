@@ -112,18 +112,15 @@ export default function HomeView({
         </div>
       </section>
 
-      <section className="glass-card rounded-[26px] p-5 space-y-3">
+      <section className="glass-card rounded-[26px] p-5 space-y-3.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
             <span className="w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
               <TrendingUp className="w-5 h-5 text-[#7C6EE6]" />
             </span>
-            <div className="min-w-0">
-              <h2 className="text-[17px] font-semibold text-[#18202C]">Budget Bulanan</h2>
-              <p className="text-[13px] text-slate-500 truncate">
-                {isFirstMonth ? "Perhitungan murni bulan ke-1" : "Pembanding pengeluaran"}
-              </p>
-            </div>
+            <h2 className="text-[17px] font-semibold text-[#18202C] truncate">
+              Budget Bulanan
+            </h2>
           </div>
 
           <span className="text-[12.5px] font-semibold px-3 py-1.5 rounded-full bg-white/85 border border-slate-200/70 text-slate-600 shrink-0">
@@ -139,36 +136,24 @@ export default function HomeView({
         </div>
 
         {isFirstMonth ? (
-          <div className="space-y-1">
-            <div className="flex items-baseline justify-between text-[14px]">
-              <span className="text-slate-500">Total keluar bulan ini</span>
-              <span className="font-semibold tabular-nums text-slate-800">
-                {formatRupiah(summary.total_expense)}
-              </span>
-            </div>
-            <p className="text-[13px] text-slate-500 leading-snug">
-              Bulan ke-1 dihitung murni. Perbandingan rata-rata aktif mulai bulan ke-2 (maks 3 bln).
-            </p>
+          <div className="flex items-baseline justify-between text-[14px]">
+            <span className="text-slate-500">Total keluar</span>
+            <span className="font-semibold tabular-nums text-slate-800">
+              {formatRupiah(summary.total_expense)}
+            </span>
           </div>
         ) : (
-          <div className="space-y-1">
-            <div className="flex items-baseline justify-between text-[14px]">
-              <span className="font-semibold tabular-nums text-slate-700">
-                {formatRupiah(summary.total_expense)} / {formatRupiah(summary.baseline_average ?? 0)}
-              </span>
-              <span
-                className={`font-bold tabular-nums ${
-                  rawPct > 100 ? "text-rose-600" : "text-slate-700"
-                }`}
-              >
-                {Math.round(rawPct)}%
-              </span>
-            </div>
-            <p className="text-[13px] text-slate-500 leading-snug">
-              {rawPct > 100
-                ? `Pengeluaran bulan ini ${Math.round(rawPct - 100)}% di atas rata-rata.`
-                : `Masih dalam batas rata-rata ${summary.baseline_months_used} bulan terakhir.`}
-            </p>
+          <div className="flex items-baseline justify-between text-[14px]">
+            <span className="font-semibold tabular-nums text-slate-700">
+              {formatRupiah(summary.total_expense)} / {formatRupiah(summary.baseline_average ?? 0)}
+            </span>
+            <span
+              className={`font-bold tabular-nums ${
+                rawPct > 100 ? "text-rose-600" : "text-slate-700"
+              }`}
+            >
+              {Math.round(rawPct)}%
+            </span>
           </div>
         )}
       </section>

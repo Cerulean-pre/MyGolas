@@ -154,11 +154,8 @@ export default function TransactionsView({
       </div>
 
       {grouped.length === 0 ? (
-        <div className="glass-card rounded-[28px] p-9 text-center space-y-2">
-          <p className="text-[17px] font-semibold text-slate-700">Belum ada transaksi</p>
-          <p className="text-[14px] text-slate-500 leading-relaxed">
-            Tekan tombol + di kanan bawah untuk catat pemasukan atau pengeluaran.
-          </p>
+        <div className="glass-card rounded-[28px] p-9 text-center">
+          <p className="text-[16px] font-semibold text-slate-600">Belum ada transaksi</p>
         </div>
       ) : (
         <div className="space-y-3.5">
