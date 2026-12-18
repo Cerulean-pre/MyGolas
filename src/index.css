@@ -19,6 +19,8 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   background-color: var(--bg-canvas);
   background-image:
     radial-gradient(circle at 12% 8%, rgba(167, 243, 208, 0.42) 0%, transparent 42%),
@@ -35,11 +37,20 @@ body {
 }
 
 .safe-top {
-  padding-top: max(16px, env(safe-area-inset-top));
+  padding-top: max(12px, env(safe-area-inset-top));
 }
 
 .safe-bottom-nav {
-  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Apple iOS Liquid Glass surfaces (static, no jarring motion) */

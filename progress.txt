@@ -16,10 +16,15 @@ Updated: 2026-12-19
 - Target installed: aarch64-linux-android (ARM64 only)
 - Zero-bloat Rust core (std + serde + serde_json + tauri only)
 
-[Build Output]
-- Signed Release APK: C:\MyGolas\MyGolas-arm64.apk (5,986,556 bytes / ~5.71 MB)
+[Build Output & Real-Device Verification]
+- Signed Release APK: C:\MyGolas\MyGolas-arm64.apk (5,956,235 bytes / ~5.68 MB)
 - Verified with apksigner (V3.0 Signer: CN=MyGolas, OU=Personal, O=Cerulean, L=Medan, ST=SumateraUtara, C=ID)
 - Keystore: C:\MyGolas\mygolas-release.keystore (gitignored, simpan aman untuk update versi berikutnya)
+- Tested via ADB on connected POCO F5 (23049PCD8G, Android 15, 1080x2400):
+  - Fixed Android 15 edge-to-edge WindowInsetsCompat padding & light system bars in MainActivity.kt + themes.xml
+  - Upgraded typography, containers, inputs, progress bars, and floating 68px glass bottom nav to native iOS HIG proportions
+  - Fixed SettingsView category input horizontal overflow (min-w-0) and HomeView vertical spacing above BottomNav
+  - Verified Home, Goals, Atur, and Catat Cepat modal via ADB screenshots with zero AndroidRuntime/chromium errors in logcat
 
 [Status]
 - [x] Phase 0: Buat folder & cek environment
@@ -27,4 +32,4 @@ Updated: 2026-12-19
 - [x] Phase 2: Install Rust minimal + setup Tauri 2 Android + Git remote
 - [x] Phase 3: Bangun Rust core (6 unit tests lulus) & UI Apple Liquid Glass + Firebase sync ready
 - [x] Phase 4: Pasang .env Firebase config & hardcode-safe RTDB array normalization
-- [x] Phase 5: Build & sign APK ARM64 lokal (MyGolas-arm64.apk, ~5.71 MB)
+- [x] Phase 5: Build & sign APK ARM64 lokal + uji langsung & perbaikan UI di HP Android 15

@@ -25,7 +25,7 @@ export default function BottomNav({
       className="fixed bottom-0 left-0 right-0 z-40 px-4 safe-bottom-nav pointer-events-none"
     >
       <div className="mx-auto max-w-md flex items-center gap-3 pointer-events-auto">
-        <div className="glass-pill flex-1 rounded-full p-1.5 flex items-center justify-between">
+        <div className="glass-pill flex-1 h-[68px] rounded-[34px] p-1.5 flex items-center gap-1">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.key;
@@ -34,13 +34,13 @@ export default function BottomNav({
                 key={tab.key}
                 type="button"
                 onClick={() => onSelectTab(tab.key)}
-                className={`flex-1 flex flex-col items-center justify-center py-1.5 rounded-full text-[11px] font-medium transition-colors duration-100 ${
+                className={`h-full flex-1 flex flex-col items-center justify-center gap-0.5 rounded-[28px] text-[11.5px] font-semibold transition-colors duration-100 ${
                   active
                     ? "bg-white/95 text-[#5E52CC] shadow-sm"
                     : "text-slate-500 hover:text-slate-800"
                 }`}
               >
-                <Icon className="w-[18px] h-[18px] mb-0.5" strokeWidth={active ? 2.2 : 1.8} />
+                <Icon className="w-[22px] h-[22px]" strokeWidth={active ? 2.25 : 1.85} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -51,10 +51,10 @@ export default function BottomNav({
           type="button"
           onClick={onOpenQuickAdd}
           aria-label="Catat transaksi baru"
-          className="glass-pill w-14 h-14 rounded-full flex items-center justify-center text-[#18202C] hover:bg-white/95 active:opacity-80 shrink-0"
+          className="glass-pill w-[68px] h-[68px] rounded-full flex items-center justify-center text-[#18202C] hover:bg-white/95 active:opacity-80 shrink-0"
         >
-          <div className="w-10 h-10 rounded-full bg-[#18202C] text-white flex items-center justify-center shadow-sm">
-            <Plus className="w-5 h-5" strokeWidth={2.4} />
+          <div className="w-[50px] h-[50px] rounded-full bg-[#18202C] text-white flex items-center justify-center shadow-sm">
+            <Plus className="w-6 h-6" strokeWidth={2.5} />
           </div>
         </button>
       </div>

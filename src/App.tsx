@@ -270,7 +270,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen safe-top pb-28 px-4">
+    <div className="min-h-screen safe-top pb-36 px-4">
       <main className="mx-auto max-w-md pt-2">
         {activeTab === "home" && (
           <HomeView
