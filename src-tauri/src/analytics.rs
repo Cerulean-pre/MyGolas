@@ -101,6 +101,23 @@ pub fn try_complete_goal(goal: &mut Goal, now_ms: i64) -> Result<(), String> {
     Ok(())
 }
 
+pub fn create_goal_expense_tx(
+    goal: &Goal,
+    category_id: &str,
+    date: &str,
+    now_ms: i64,
+) -> Transaction {
+    Transaction {
+        id: format!("goal-exp-{}-{now_ms}", goal.id),
+        tx_type: TransactionType::Expense,
+        amount: goal.target_amount,
+        category_id: category_id.to_string(),
+        note: format!("Goal: {}", goal.name),
+        date: date.to_string(),
+        created_at: now_ms,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -211,5 +228,28 @@ mod tests {
         assert!(try_complete_goal(&mut goal, 2000).is_ok());
         assert!(goal.completed);
         assert_eq!(goal.completed_at, Some(2000));
+    }
+
+    #[test]
+    fn goal_completion_builds_matching_expense_transaction() {
+        let mut goal = Goal {
+            id: "g2".into(),
+            name: "pewangi ruangan kipas".into(),
+            target_amount: 45_000,
+            saved_amount: 45_000,
+            deadline: None,
+            color: "#2EB086".into(),
+            completed: false,
+            completed_at: None,
+            contributions: Vec::new(),
+            created_at: 0,
+        };
+        assert!(try_complete_goal(&mut goal, 5000).is_ok());
+        let tx = create_goal_expense_tx(&goal, "exp-daily", "2026-12-19", 5000);
+        assert_eq!(tx.tx_type, TransactionType::Expense);
+        assert_eq!(tx.amount, 45_000);
+        assert_eq!(tx.category_id, "exp-daily");
+        assert_eq!(tx.note, "Goal: pewangi ruangan kipas");
+        assert_eq!(tx.date, "2026-12-19");
     }
 }

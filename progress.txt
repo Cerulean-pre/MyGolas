@@ -18,18 +18,21 @@ Updated: 2026-12-19
 
 [Build Output & Real-Device Verification]
 - Signed Release APK: C:\MyGolas\MyGolas-arm64.apk (5,956,235 bytes / ~5.68 MB)
+- Drive G copy overwritten: G:\My Drive\MyGolas-arm64.apk (5,956,235 bytes)
 - Verified with apksigner (V3.0 Signer: CN=MyGolas, OU=Personal, O=Cerulean, L=Medan, ST=SumateraUtara, C=ID)
 - Keystore: C:\MyGolas\mygolas-release.keystore (gitignored, simpan aman untuk update versi berikutnya)
+- Rust unit tests: 7/7 passed (rolling 3-bulan, manual goal complete, goal auto-expense tx)
 - Tested via ADB on connected POCO F5 (23049PCD8G, Android 15, 1080x2400):
   - Android 15 edge-to-edge WindowInsetsCompat padding & light system bars
-  - Native iOS HIG proportions + clean concise copy + Info Fitur sheet in Atur
-  - Smooth damped iOS animations & touch gestures (horizontal swipe tabs, sliding pills, BottomSheet swipe-down)
-  - Fixed BottomSheet portal rendering, opaque .glass-sheet (96%) surface, body scroll lock, and grouped iOS Info Fitur list; verified open + swipe-down close on phone with zero logcat errors
+  - Overscroll stretch disabled (View.OVER_SCROLL_NEVER + overscroll-behavior: none)
+  - Native iOS HIG proportions, clean copy, Info Fitur sheet, iOS animations & swipe gestures
+  - Verified BottomSheet portal + .glass-sheet (96%) opacity + scroll lock
+  - Live tested goal "pewangi ruangan kipas" (Rp 15.000): pressed Selesai -> moved out of active goals, Outcome updated Rp 576.000 -> Rp 591.000 (Selisih Rp 314.000 -> Rp 299.000, 15 -> 16 catatan), and "Goal: pewangi ruangan kipas" (-Rp 15.000) appeared under Hari ini in Transaksi
 
 [Status]
 - [x] Phase 0: Buat folder & cek environment
 - [x] Phase 1: Finalisasi rancangan & arah desain Apple iOS Liquid Glass
 - [x] Phase 2: Install Rust minimal + setup Tauri 2 Android + Git remote
-- [x] Phase 3: Bangun Rust core (6 unit tests lulus) & UI Apple Liquid Glass + Firebase sync ready
+- [x] Phase 3: Bangun Rust core (7 unit tests lulus) & UI Apple Liquid Glass + Firebase sync ready
 - [x] Phase 4: Pasang .env Firebase config & hardcode-safe RTDB array normalization
-- [x] Phase 5: Build & sign APK ARM64 lokal + real-device polish, animations & BottomSheet fix verified
+- [x] Phase 5: Build, sign, overwrite G:\My Drive\MyGolas-arm64.apk & full real-device verification complete

@@ -83,7 +83,7 @@ export default function BottomSheet({
           transform: dragY > 0 ? `translate3d(0, ${dragY}px, 0)` : undefined,
           transition: dragging ? "none" : "transform 200ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
-        className={`ios-sheet glass-sheet w-full max-w-md max-h-[88vh] overflow-y-auto overscroll-contain rounded-[30px] touch-pan-y ${className}`}
+        className={`ios-sheet glass-sheet w-full max-w-md max-h-[88vh] overflow-y-auto overscroll-none rounded-[30px] touch-pan-y ${className}`}
       >
         <div className="pt-3 pb-1.5 flex justify-center touch-none">
           <div className="w-10 h-1.5 rounded-full bg-slate-300/85" />

@@ -292,18 +292,46 @@ export default function App() {
   }
 
   function handleMarkGoalCompleted(goalId: string) {
-    persistData((prev) => ({
-      ...prev,
-      goals: prev.goals.map((g) => {
-        if (g.id !== goalId) return g;
-        if (g.saved_amount < g.target_amount || g.completed) return g;
-        return {
-          ...g,
-          completed: true,
-          completed_at: Date.now(),
-        };
-      }),
-    }));
+    const now = Date.now();
+    persistData((prev) => {
+      const targetGoal = prev.goals.find((g) => g.id === goalId);
+      if (
+        !targetGoal ||
+        targetGoal.completed ||
+        targetGoal.saved_amount < targetGoal.target_amount
+      ) {
+        return prev;
+      }
+
+      const expenseCategoryId =
+        prev.categories.find((c) => c.id === "exp-daily")?.id ??
+        prev.categories.find((c) => c.tx_type === "expense")?.id ??
+        "exp-other";
+
+      const goalExpense: Transaction = {
+        id: generateId(),
+        tx_type: "expense",
+        amount: targetGoal.target_amount,
+        category_id: expenseCategoryId,
+        note: `Goal: ${targetGoal.name}`,
+        date: getTodayDate(),
+        created_at: now,
+      };
+
+      return {
+        ...prev,
+        transactions: [goalExpense, ...prev.transactions],
+        goals: prev.goals.map((g) =>
+          g.id === goalId
+            ? {
+                ...g,
+                completed: true,
+                completed_at: now,
+              }
+            : g
+        ),
+      };
+    });
   }
 
   function handleDeleteGoal(goalId: string) {

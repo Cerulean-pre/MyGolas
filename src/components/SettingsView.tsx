@@ -380,7 +380,7 @@ export default function SettingsView({
             <div className="p-4">
               <p className="font-semibold text-[#18202C]">Goals</p>
               <p className="mt-0.5">
-                Tombol Selesai muncul saat tabungan mencapai target, dan baru terceklist ketika dipencet.
+                Tombol Selesai muncul saat target tercapai, dan saat dipencet otomatis masuk ke pengeluaran.
               </p>
             </div>
             <div className="p-4">
